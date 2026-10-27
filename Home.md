@@ -3,6 +3,27 @@
 A couple of years ago I published a detailed guide on how to inject i2c data into [Panasonic TC-21FX30LA CRT](https://github.com/charlysan/crt_stuff/wiki/I2C-Data-Injection-In-Panasonic-CRT) to reconfigure its component video input into RGB. I recently got my hands on a SONY PVM-14N2U, and while servicing it I noticed it had an I2C service port, and it also included a Micronas Video Processor (VDP3108). So I thought it would be interesting to try out the same experiment here, and maybe use some new tools I didn't have at that time to do it faster. This guide will cover the whole process. I suggest first reading the Panasonic guide before getting into this one.
 
 
+### Table of contents
+
+- [Disclaimer](#disclaimer)
+- [Tools and equipment used](#tools-and-equipment-used)
+- [I2C data sniff and decoding](#i2c-data-sniff-and-decoding)
+- [Two I2C Buses](#two-i2c-buses)
+- [BINT](#bint)
+- [Interfacing with I2C using Arduino Nano](#interfacing-with-i2c-using-arduino-nano)
+  - [Scan the BUS](#scan-the-bus)
+  - [Sniff BUS0 data](#sniff-bus0-data)
+- [Mapping User and Service Settings using an LLM Coding Agent](#mapping-user-and-service-settings-using-an-llm-coding-agent)
+  - [Add the right context to the model](#add-the-right-context-to-the-model)
+  - [Plan](#plan)
+  - [Execution](#execution)
+- [Next Steps (pmv-jig tool)](#next-steps-pmv-jig-tool)
+  - [pvm-jig cli tool](#pvm-jig-cli-tool)
+  - [pvm-jig Panel](#pvm-jig-panel)
+- [MiSTer FPGA](#mister-fpga)
+- [Final Notes](#final-notes)
+
+
 ### Disclaimer
 
 This guide is intended for educational purposes only. The procedures described herein involve modifying the internal operation of the Sony PVM-14N2U CRT, which may result in unintended consequences, including but not limited to rendering the monitor inoperable.
