@@ -1,4 +1,4 @@
-## Remote Control of a Sony PVM-14N2U over I2C
+## Remote Control of Sony PVM-14N2U over I2C BUS
 
 A couple of years ago I published a detailed guide on how to inject i2c data into [Panasonic TC-21FX30LA CRT](https://github.com/charlysan/crt_stuff/wiki/I2C-Data-Injection-In-Panasonic-CRT) to reconfigure its component video input into RGB. I recently got my hands on a SONY PVM-14N2U, and while servicing it I noticed it had an I2C service port, and it also included a Micronas Video Processor (VDP3108). So I thought it would be interesting to try out the same experiment here, and maybe use some new tools I didn't have at that time to do it faster. This guide will cover the whole process. I suggest first reading the Panasonic guide before getting into this one.
 
@@ -184,7 +184,7 @@ Let's connect `ch3` and `ch4` of the logic analyzer to this BUS. This is tricky,
 </p>
 
 
-And a quick capture showed a lot of stuff going on this bus:
+And a quick capture showed a lot going on this bus:
 
 <p align="center">
   <img width="60%" src="./img/bus0_volume_capture.jpg">
@@ -279,7 +279,7 @@ s 40 77
 OK 45 50 51
 ```
 
-Yes! The VDP (0x45) answered. This means that Sony added a way to communicate with the VDP through the service port. When `BINT` is pulled down, the VDP joins BUS1, and the CPU stays stops sending data through the BUS. This is great news, as now we can talk directly to the Video Processor through the service port. Now we can go back to the logic analyzer, we will try to change some settings while we listen to both buses, and see if we can decode what the CPU sends to the VDP.
+Yes! The VDP (0x45) answered. This means that Sony added a way to communicate with the VDP through the service port. When `BINT` is pulled down, the VDP joins BUS1, and the CPU stops sending data through the BUS. This is great news, as now we can talk directly to the Video Processor through the service port. Now we can go back to the logic analyzer, we will try to change some settings while we listen to both buses, and see if we can decode what the CPU sends to the VDP.
 
 
 #### Sniff BUS0 data
